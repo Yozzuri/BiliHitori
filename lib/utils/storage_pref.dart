@@ -765,6 +765,9 @@ abstract final class Pref {
       _setting.get(SettingBoxKey.bgGlobal) ??
       _setting.get(SettingBoxKey.bgHome);
 
+  static double get bgScrim =>
+      _setting.get(SettingBoxKey.bgScrim, defaultValue: 0.25);
+
   static String? get bgHome => _setting.get(SettingBoxKey.bgHome);
 
   static String? get bgDynamics => _setting.get(SettingBoxKey.bgDynamics);

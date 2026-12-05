@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:PiliPlus/common/widgets/slotted_layout_helper.dart';
+import 'package:PiliPlus/utils/appearance.dart';
 import 'package:flutter/rendering.dart' show ChildLayoutHelper;
+import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SimpleScaffold extends StatelessWidget {
@@ -20,14 +22,17 @@ class SimpleScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: backgroundColor,
-      child: ScaffoldLayout(
-        fab: fab,
-        appBar: appBar,
-        body: body,
-      ),
-    );
+    return Obx(() {
+      final transparent = Appearance.instance.globalBackgroundActive;
+      return Material(
+        color: transparent ? Colors.transparent : backgroundColor,
+        child: ScaffoldLayout(
+          fab: fab,
+          appBar: appBar,
+          body: body,
+        ),
+      );
+    });
   }
 }
 

@@ -4,6 +4,7 @@ import 'package:PiliPlus/build_config.dart';
 import 'package:PiliPlus/common/constants.dart';
 import 'package:PiliPlus/common/widgets/back_detector.dart';
 import 'package:PiliPlus/common/widgets/custom_toast.dart';
+import 'package:PiliPlus/common/widgets/global_background.dart';
 import 'package:PiliPlus/common/widgets/route_aware_mixin.dart';
 import 'package:PiliPlus/common/widgets/scale_app.dart';
 import 'package:PiliPlus/common/widgets/scroll_behavior.dart';
@@ -367,13 +368,16 @@ class MyApp extends StatelessWidget {
         child: child!,
       );
     }
+    final Widget result;
     if (PlatformUtils.isDesktop) {
-      return BackDetector(
+      result = BackDetector(
         onBack: _onBack,
-        child: child,
+        child: child ?? const SizedBox.shrink(),
       );
+    } else {
+      result = child ?? const SizedBox.shrink();
     }
-    return child;
+    return GlobalBackground(child: result);
   }
 
   /// from [DynamicColorBuilderState.initPlatformState]

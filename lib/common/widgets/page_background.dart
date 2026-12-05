@@ -13,6 +13,7 @@ class PageBackground extends StatelessWidget {
     super.key,
     required this.image,
     this.fit = BoxFit.cover,
+    this.baseColor,
   });
 
   /// The reactive image path holder (home / dynamics / video).
@@ -22,12 +23,16 @@ class PageBackground extends StatelessWidget {
   /// top and bottom edges visible (scales with the available height).
   final BoxFit fit;
 
+  /// Opaque base color painted behind the image. When null the theme's
+  /// scaffold background color is used (which may be transparent).
+  final Color? baseColor;
+
   @override
   Widget build(BuildContext context) {
     return Obx(() {
       final theme = Theme.of(context);
       final scheme = theme.colorScheme;
-      final base = theme.scaffoldBackgroundColor;
+      final base = baseColor ?? theme.scaffoldBackgroundColor;
       final path = image.value;
       if (path == null || path.isEmpty) {
         return ColoredBox(color: base);

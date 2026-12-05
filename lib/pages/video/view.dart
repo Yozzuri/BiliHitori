@@ -1294,16 +1294,21 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         child: child,
       );
     }
-    final background = Stack(
-      fit: StackFit.expand,
-      children: [
-        PageBackground(
-          image: Appearance.instance.bgGlobal,
-          fit: BoxFit.fitHeight,
-        ),
-        child,
-      ],
-    );
+    final background = Obx(() {
+      final showBg = Appearance.instance.globalBackgroundActive;
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          if (showBg)
+            PageBackground(
+              image: Appearance.instance.bgGlobal,
+              fit: BoxFit.fitHeight,
+              baseColor: colorScheme.surface,
+            ),
+          child,
+        ],
+      );
+    });
     return videoDetailController.plPlayerController.darkVideoPage
         ? Theme(data: theme, child: background)
         : background;

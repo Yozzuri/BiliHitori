@@ -1,4 +1,5 @@
 import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:get/get.dart';
 
 enum GlassQualityLevel {
@@ -24,6 +25,15 @@ class Appearance {
   final RxInt glassQuality = Pref.glassQuality.obs;
   final RxnString bgGlobal = RxnString(Pref.bgGlobal);
   final RxDouble bgOpacity = Pref.bgOpacity.obs;
+  final RxDouble bgScrim = Pref.bgScrim.obs;
+
+  /// Whether the absolutely-global background image should be shown right now.
+  /// Pure-black theme disables it.
+  bool get globalBackgroundActive {
+    if (bgGlobal.value == null || bgGlobal.value!.isEmpty) return false;
+    if (Pref.isPureBlackTheme && ThemeUtils.isDarkMode) return false;
+    return true;
+  }
 
   GlassQualityLevel get qualityLevel {
     final values = GlassQualityLevel.values;
@@ -36,5 +46,6 @@ class Appearance {
     glassQuality.value = Pref.glassQuality;
     bgGlobal.value = Pref.bgGlobal;
     bgOpacity.value = Pref.bgOpacity;
+    bgScrim.value = Pref.bgScrim;
   }
 }

@@ -262,6 +262,7 @@ abstract final class SettingBoxKey {
       enableLiquidGlass = 'enableLiquidGlass',
       glassQuality = 'glassQuality',
       bgGlobal = 'bgGlobal',
+      bgScrim = 'bgScrim',
       bgHome = 'bgHome',
       bgDynamics = 'bgDynamics',
       bgVideo = 'bgVideo',

@@ -168,11 +168,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
         actions = const EndDrawerButton();
     }
 
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        PageBackground(image: Appearance.instance.bgGlobal),
-        Scaffold(
+    return Scaffold(
       primary: false,
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.transparent,
@@ -216,8 +212,6 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
       drawer: drawer,
       endDrawer: endDrawer,
       body: onBuild(child),
-        ),
-      ],
     );
   }
 }

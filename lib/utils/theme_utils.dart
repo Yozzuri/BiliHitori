@@ -62,6 +62,10 @@ abstract final class ThemeUtils {
       colorScheme: colorScheme,
       fontFamily: fontFamily,
       textTheme: textTheme,
+      scaffoldBackgroundColor:
+          Pref.bgGlobal != null && !(isDark && Pref.isPureBlackTheme)
+          ? Colors.transparent
+          : colorScheme.surface,
       appBarTheme: AppBarTheme(
         elevation: 0,
         titleSpacing: 0,

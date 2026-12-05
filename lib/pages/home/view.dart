@@ -82,31 +82,25 @@ class _HomePageState extends CommonPageState<HomePage>
     } else {
       tabBar = const SizedBox(height: 6);
     }
-    return Stack(
-      fit: StackFit.expand,
+    return Column(
       children: [
-        PageBackground(image: Appearance.instance.bgGlobal),
-        Column(
-          children: [
-            GlassGroup(
-              child: Column(
-                children: [
-                  if (!_mainController.useSideBar &&
-                      MediaQuery.isPortraitOf(context))
-                    customAppBar(),
-                  tabBar,
-                ],
-              ),
+        GlassGroup(
+          child: Column(
+            children: [
+              if (!_mainController.useSideBar &&
+                  MediaQuery.isPortraitOf(context))
+                customAppBar(),
+              tabBar,
+            ],
+          ),
+        ),
+        Expanded(
+          child: onBuild(
+            tabBarView(
+              controller: _homeController.tabController,
+              children: _homeController.tabs.map((e) => e.page).toList(),
             ),
-            Expanded(
-              child: onBuild(
-                tabBarView(
-                  controller: _homeController.tabController,
-                  children: _homeController.tabs.map((e) => e.page).toList(),
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
       ],
     );

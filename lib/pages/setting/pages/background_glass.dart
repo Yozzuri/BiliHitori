@@ -41,6 +41,7 @@ class _BackgroundGlassPageState extends State<BackgroundGlassPage> {
       await File(srcPath).copy(dest.path);
       await GStorage.setting.put(key, dest.path);
       target.value = dest.path;
+      Get.updateMyAppTheme();
       if (mounted) setState(() {});
     } catch (e) {
       SmartDialog.showToast('设置背景失败：$e');
@@ -55,6 +56,7 @@ class _BackgroundGlassPageState extends State<BackgroundGlassPage> {
     }
     await GStorage.setting.delete(key);
     target.value = null;
+    Get.updateMyAppTheme();
     if (mounted) setState(() {});
   }
 
@@ -150,6 +152,20 @@ class _BackgroundGlassPageState extends State<BackgroundGlassPage> {
                 onChanged: (value) => _appearance.bgOpacity.value = value,
                 onChangeEnd: (value) =>
                     GStorage.setting.put(SettingBoxKey.bgOpacity, value),
+              ),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.contrast),
+            title: const Text('遮罩强度'),
+            subtitle: Obx(
+              () => Slider(
+                value: _appearance.bgScrim.value,
+                min: 0,
+                max: 1,
+                onChanged: (value) => _appearance.bgScrim.value = value,
+                onChangeEnd: (value) =>
+                    GStorage.setting.put(SettingBoxKey.bgScrim, value),
               ),
             ),
           ),

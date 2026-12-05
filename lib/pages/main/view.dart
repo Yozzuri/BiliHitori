@@ -388,11 +388,17 @@ class _MainAppState extends PopScopeState<MainApp>
       padding = .only(top: _padding.top, right: _padding.right);
     }
 
-    child = Material(
-      child: MainLayout(
-        sideBar: sideBar,
-        bottomNav: bottomNav,
-        body: Padding(padding: padding, child: child),
+    final bodyContent = child;
+    child = Obx(
+      () => Material(
+        type: Appearance.instance.globalBackgroundActive
+            ? MaterialType.transparency
+            : MaterialType.canvas,
+        child: MainLayout(
+          sideBar: sideBar,
+          bottomNav: bottomNav,
+          body: Padding(padding: padding, child: bodyContent),
+        ),
       ),
     );
 
