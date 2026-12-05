@@ -198,7 +198,7 @@ class _MainAppState extends PopScopeState<MainApp>
             shape: const LiquidRoundedSuperellipse(borderRadius: 0),
             useOwnLayer: true,
             quality: currentGlassQuality(),
-            settings: LiquidGlassSettings.clear(context),
+            settings: glassStyle(context),
             child: bar,
           );
         });
@@ -229,7 +229,7 @@ class _MainAppState extends PopScopeState<MainApp>
             shape: const LiquidRoundedSuperellipse(borderRadius: 0),
             useOwnLayer: true,
             quality: currentGlassQuality(),
-            settings: LiquidGlassSettings.clear(context),
+            settings: glassStyle(context),
             child: bar,
           );
         });

@@ -499,7 +499,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       () {
         final isFullScreen = this.isFullScreen;
         return SimpleScaffold(
-          backgroundColor: Colors.transparent,
+          backgroundColor: Colors.transparent, paintGlobalBackground: false,
           appBar: removeAppBar(isFullScreen)
               ? null
               : Obx(
@@ -642,10 +642,10 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     );
     return Opacity(
       opacity: videoDetailController.scrollRatio.value,
-      child: Container(
-        color: colorScheme.surface,
-        alignment: .topCenter,
-        child: SizedBox(
+      child: glassFloating(
+        Container(
+          alignment: .topCenter,
+          child: SizedBox(
           height: kToolbarHeight,
           child: Stack(
             clipBehavior: .none,
@@ -714,6 +714,10 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           ),
         ),
       ),
+        radius: 0,
+        horizontal: 0,
+        fallbackColor: colorScheme.surface,
+      ),
     );
   }
 
@@ -763,7 +767,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     () {
       final isFullScreen = this.isFullScreen;
       return SimpleScaffold(
-        backgroundColor: Colors.transparent,
+        backgroundColor: Colors.transparent, paintGlobalBackground: false,
         appBar: removeAppBar(isFullScreen)
             ? null
             : SimpleAppBar(
@@ -995,7 +999,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
   Widget get childWhenDisabledAlmostSquare => Obx(() {
     final isFullScreen = this.isFullScreen;
     return SimpleScaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: Colors.transparent, paintGlobalBackground: false,
       appBar: removeAppBar(isFullScreen)
           ? null
           : SimpleAppBar(

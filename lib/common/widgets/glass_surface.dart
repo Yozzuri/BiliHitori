@@ -27,11 +27,11 @@ GlassQuality currentGlassQuality() =>
 LiquidGlassSettings glassStyle(BuildContext context) {
   final scheme = Theme.of(context).colorScheme;
   return LiquidGlassSettings.clear(context).copyWith(
-    glassColor: scheme.primary.withValues(alpha: .16),
-    // A little extra blur/frost so text and icons on top of the glass stay
-    // readable over busy backdrops (clear glass is almost fully transparent).
-    blur: 7,
-    frost: 0.22,
+    glassColor: scheme.primary.withValues(alpha: .30),
+    // More frost/blur so text and icons on tabs stay legible over busy
+    // backdrops, and the accent tint is clearly visible.
+    blur: 12,
+    frost: 0.38,
   );
 }
 

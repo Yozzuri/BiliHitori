@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:PiliPlus/common/widgets/global_background.dart';
 import 'package:PiliPlus/common/widgets/slotted_layout_helper.dart';
 import 'package:PiliPlus/utils/appearance.dart';
 import 'package:flutter/rendering.dart' show ChildLayoutHelper;
@@ -13,6 +14,7 @@ class SimpleScaffold extends StatelessWidget {
     this.fab,
     this.appBar,
     required this.body,
+    this.paintGlobalBackground = true,
   });
 
   final Color? backgroundColor;
@@ -20,10 +22,16 @@ class SimpleScaffold extends StatelessWidget {
   final Widget? appBar;
   final Widget body;
 
+  /// Whether this scaffold should paint the absolute global background itself.
+  /// Pages that already provide their own background (e.g. the video page)
+  /// should pass `false`.
+  final bool paintGlobalBackground;
+
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
-      final transparent = Appearance.instance.globalBackgroundActive;
+    final material = Obx(() {
+      final transparent =
+          paintGlobalBackground && Appearance.instance.globalBackgroundActive;
       return Material(
         color: transparent ? Colors.transparent : backgroundColor,
         child: ScaffoldLayout(
@@ -33,6 +41,9 @@ class SimpleScaffold extends StatelessWidget {
         ),
       );
     });
+    return paintGlobalBackground
+        ? GlobalPageBackground(child: material)
+        : material;
   }
 }
 

@@ -5,16 +5,18 @@ import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Paints the single, absolutely-global background image once, behind the
-/// whole Navigator, so every page shows the same picture. Pages themselves are
-/// made transparent (theme / SimpleScaffold / MainApp) to let it through.
-///
-/// When there is no background, or the pure-black theme is active, this is a
-/// no-op and returns [child] unchanged.
-class GlobalBackground extends StatelessWidget {
-  const GlobalBackground({super.key, required this.child});
+/// Paints the single global background image (base surface → image → scrim) as
+/// an **opaque** layer, so it can sit behind a page's content and also stop the
+/// previous route showing through during a transition animation.
+class GlobalPageBackground extends StatelessWidget {
+  const GlobalPageBackground({
+    super.key,
+    required this.child,
+    this.fit = BoxFit.cover,
+  });
 
   final Widget child;
+  final BoxFit fit;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +39,7 @@ class GlobalBackground extends StatelessWidget {
             opacity: opacity,
             child: Image.file(
               File(path),
-              fit: BoxFit.cover,
+              fit: fit,
               gaplessPlayback: true,
               errorBuilder: (_, __, ___) => const SizedBox.shrink(),
             ),
@@ -49,4 +51,15 @@ class GlobalBackground extends StatelessWidget {
       );
     });
   }
+}
+
+/// Root-level background behind the whole Navigator. Same painting as
+/// [GlobalPageBackground], used by the app builder.
+class GlobalBackground extends StatelessWidget {
+  const GlobalBackground({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => GlobalPageBackground(child: child);
 }

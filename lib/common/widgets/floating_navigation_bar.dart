@@ -119,7 +119,7 @@ class FloatingNavigationBar extends StatelessWidget {
         ),
         useOwnLayer: true,
         quality: currentGlassQuality(),
-        settings: LiquidGlassSettings.clear(context),
+        settings: glassStyle(context),
         child: content,
       );
     } else {
