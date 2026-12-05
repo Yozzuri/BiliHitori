@@ -15,6 +15,7 @@ import 'package:PiliPlus/services/account_service.dart';
 import 'package:PiliPlus/services/download/download_service.dart';
 import 'package:PiliPlus/services/logger.dart';
 import 'package:PiliPlus/services/service_locator.dart';
+import 'package:PiliPlus/utils/appearance.dart';
 import 'package:PiliPlus/utils/cache_manager.dart';
 import 'package:PiliPlus/utils/date_utils.dart';
 import 'package:PiliPlus/utils/desktop/calc_window_position.dart';
@@ -95,7 +96,7 @@ Future<void> _initAppPath() async {
 void main() async {
   ScaledWidgetsFlutterBinding.ensureInitialized();
   try {
-    await LiquidGlassWidgets.initialize();
+    await LiquidGlassWidgets.initialize(enablePerformanceMonitor: false);
   } catch (_) {}
   MediaKit.ensureInitialized();
   await _initAppPath();
@@ -297,7 +298,12 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (light, dark) = getAllTheme();
-    return GetMaterialApp(
+    final quality = switch (Appearance.instance.qualityLevel) {
+      GlassQualityLevel.minimal => GlassQuality.minimal,
+      GlassQualityLevel.standard => GlassQuality.standard,
+      GlassQualityLevel.premium => GlassQuality.premium,
+    };
+    final app = GetMaterialApp(
       title: Constants.appName,
       theme: light,
       darkTheme: dark,
@@ -324,6 +330,14 @@ class MyApp extends StatelessWidget {
       scrollBehavior: PlatformUtils.isDesktop
           ? const CustomScrollBehavior()
           : null,
+    );
+    return LiquidGlassWidgets.wrap(
+      child: app,
+      theme: GlassThemeData(
+        light: GlassThemeVariant(quality: quality),
+        dark: GlassThemeVariant(quality: quality),
+      ),
+      brightnessResolver: Theme.maybeBrightnessOf,
     );
   }
 

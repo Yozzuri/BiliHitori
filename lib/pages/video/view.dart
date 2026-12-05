@@ -1388,85 +1388,93 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       );
     }
 
-    return glassFloating(
-      DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            color: theme.dividerColor.withValues(alpha: 0.1),
-          ),
-        ),
-      ),
-      child: SizedBox(
-        height: 45,
-        child: Row(
-          children: [
-            if (tabs.isEmpty)
-              const Spacer()
-            else
-              Expanded(
-                child: Align(
-                  alignment: .centerLeft,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 96.0 * tabs.length),
-                    child: tabBar(),
-                  ),
-                ),
-              ),
-            SizedBox(
-              height: 32,
-              child: TextButton(
-                style: const ButtonStyle(
-                  padding: WidgetStatePropertyAll(.zero),
-                ),
-                onPressed: videoDetailController.showShootDanmakuSheet,
-                child: Text(
-                  '发弹幕',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ),
-            ),
-            SizedBox.square(
-              dimension: 38,
-              child: Obx(
-                () {
-                  final ctr = videoDetailController.plPlayerController;
-                  final enableShowDanmaku = ctr.enableShowDanmaku.value;
-                  return IconButton(
-                    onPressed: () {
-                      final newVal = !enableShowDanmaku;
-                      ctr.enableShowDanmaku.value = newVal;
-                      if (!ctr.tempPlayerConf) {
-                        GStorage.setting.put(
-                          SettingBoxKey.enableShowDanmaku,
-                          newVal,
-                        );
-                      }
-                    },
-                    icon: Icon(
-                      size: 22,
-                      enableShowDanmaku
-                          ? CustomIcons.dm_on
-                          : CustomIcons.dm_off,
-                      color: enableShowDanmaku
-                          ? colorScheme.secondary
-                          : colorScheme.outline,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      child: Row(
+        children: [
+          Expanded(
+            child: Align(
+              alignment: .centerLeft,
+              child: tabs.isEmpty
+                  ? const SizedBox.shrink()
+                  : glassFloating(
+                      SizedBox(
+                        height: 45,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: 96.0 * tabs.length,
+                          ),
+                          child: tabBar(),
+                        ),
+                      ),
+                      radius: 24,
+                      horizontal: 0,
+                      clear: true,
                     ),
-                  );
-                },
+            ),
+          ),
+          const SizedBox(width: 8),
+          glassFloating(
+            SizedBox(
+              height: 45,
+              child: Row(
+                mainAxisSize: .min,
+                children: [
+                  SizedBox(
+                    height: 32,
+                    child: TextButton(
+                      style: const ButtonStyle(
+                        padding: WidgetStatePropertyAll(.zero),
+                      ),
+                      onPressed: videoDetailController.showShootDanmakuSheet,
+                      child: Text(
+                        '发弹幕',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox.square(
+                    dimension: 38,
+                    child: Obx(
+                      () {
+                        final ctr = videoDetailController.plPlayerController;
+                        final enableShowDanmaku = ctr.enableShowDanmaku.value;
+                        return IconButton(
+                          onPressed: () {
+                            final newVal = !enableShowDanmaku;
+                            ctr.enableShowDanmaku.value = newVal;
+                            if (!ctr.tempPlayerConf) {
+                              GStorage.setting.put(
+                                SettingBoxKey.enableShowDanmaku,
+                                newVal,
+                              );
+                            }
+                          },
+                          icon: Icon(
+                            size: 22,
+                            enableShowDanmaku
+                                ? CustomIcons.dm_on
+                                : CustomIcons.dm_off,
+                            color: enableShowDanmaku
+                                ? colorScheme.secondary
+                                : colorScheme.outline,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                ],
               ),
             ),
-            const SizedBox(width: 14),
-          ],
-        ),
+            radius: 24,
+            horizontal: 0,
+          ),
+        ],
       ),
-      ),
-        radius: 16,
-        horizontal: 8,
-        clear: true,
     );
   }
 

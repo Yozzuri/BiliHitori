@@ -108,16 +108,35 @@ class _HomePageState extends CommonPageState<HomePage>
 
   Widget customAppBar() {
     const padding = EdgeInsets.fromLTRB(14, 6, 14, 0);
-    final rawChild = Row(
+    final child = Row(
       children: [
-        searchBar(),
-        const SizedBox(width: 4),
-        msgBadge(_mainController),
+        Expanded(
+          child: glassFloating(
+            searchBar(),
+            radius: 22,
+            horizontal: 0,
+            clear: true,
+          ),
+        ),
         const SizedBox(width: 8),
-        userAvatar(colorScheme: _colorScheme, mainController: _mainController),
+        glassFloating(
+          Row(
+            mainAxisSize: .min,
+            children: [
+              msgBadge(_mainController),
+              const SizedBox(width: 8),
+              userAvatar(
+                colorScheme: _colorScheme,
+                mainController: _mainController,
+              ),
+            ],
+          ),
+          radius: 22,
+          horizontal: 0,
+          clear: true,
+        ),
       ],
     );
-    final child = glassFloating(rawChild, radius: 24, horizontal: 2, clear: true);
     if (_homeController.hideTopBar) {
       if (_mainController.barOffset case final barOffset?) {
         return Obx(
@@ -160,57 +179,43 @@ class _HomePageState extends CommonPageState<HomePage>
 
   Widget searchBar() {
     const borderRadius = BorderRadius.all(Radius.circular(25));
-    return Expanded(
-      child: SizedBox(
-        height: 44,
-        child: Obx(() {
-          final glass = Appearance.instance.liquidGlass.value;
-          final field = Material(
-            borderRadius: borderRadius,
-            color: _colorScheme.onSecondaryContainer.withValues(alpha: 0.05),
-            child: InkWell(
-            borderRadius: borderRadius,
-            splashColor: _colorScheme.primaryContainer.withValues(
-              alpha: 0.3,
-            ),
-            onTap: () => Get.toNamed(
-              '/search',
-              parameters: _homeController.enableSearchWord
-                  ? {'hintText': _homeController.defaultSearch.value}
-                  : null,
-            ),
-            child: Row(
-              children: [
-                const SizedBox(width: 14),
-                Icon(
-                  Icons.search_outlined,
-                  color: _colorScheme.onSecondaryContainer,
-                  semanticLabel: '搜索',
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Obx(
-                    () => Text(
-                      _homeController.defaultSearch.value,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: _colorScheme.outline),
-                    ),
+    return SizedBox(
+      height: 44,
+      child: Material(
+        borderRadius: borderRadius,
+        color: _colorScheme.onSecondaryContainer.withValues(alpha: 0.05),
+        child: InkWell(
+          borderRadius: borderRadius,
+          splashColor: _colorScheme.primaryContainer.withValues(alpha: 0.3),
+          onTap: () => Get.toNamed(
+            '/search',
+            parameters: _homeController.enableSearchWord
+                ? {'hintText': _homeController.defaultSearch.value}
+                : null,
+          ),
+          child: Row(
+            children: [
+              const SizedBox(width: 14),
+              Icon(
+                Icons.search_outlined,
+                color: _colorScheme.onSecondaryContainer,
+                semanticLabel: '搜索',
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Obx(
+                  () => Text(
+                    _homeController.defaultSearch.value,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: _colorScheme.outline),
                   ),
                 ),
-                const SizedBox(width: 5),
-              ],
-            ),
+              ),
+              const SizedBox(width: 5),
+            ],
           ),
-          );
-          if (!glass) return field;
-          return GlassSurface(
-            radius: 22,
-            tint: _colorScheme.surface.withValues(alpha: .18),
-            clear: true,
-            child: field,
-          );
-        }),
+        ),
       ),
     );
   }
