@@ -75,6 +75,7 @@ Widget glassFloating(
 }) {
   return Obx(() {
     final glass = Appearance.instance.liquidGlass.value;
+    final quality = _glassQualityOf(Appearance.instance.qualityLevel);
     if (!glass) {
       return fallbackColor == null
           ? child
@@ -82,13 +83,15 @@ Widget glassFloating(
     }
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: horizontal, vertical: vertical),
-      child: GlassContainer(
-        shape: LiquidRoundedSuperellipse(borderRadius: radius),
-        useOwnLayer: true,
-        quality: _glassQualityOf(Appearance.instance.qualityLevel),
-        settings: clear ? LiquidGlassSettings.clear(context) : null,
-        clipBehavior: Clip.antiAlias,
-        child: child,
+      child: Builder(
+        builder: (context) => GlassContainer(
+          shape: LiquidRoundedSuperellipse(borderRadius: radius),
+          useOwnLayer: true,
+          quality: quality,
+          settings: clear ? LiquidGlassSettings.clear(context) : null,
+          clipBehavior: Clip.antiAlias,
+          child: child,
+        ),
       ),
     );
   });
