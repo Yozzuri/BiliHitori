@@ -1472,6 +1472,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
             ),
             radius: 24,
             horizontal: 0,
+            clear: true,
           ),
         ],
       ),

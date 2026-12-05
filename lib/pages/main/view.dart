@@ -22,7 +22,7 @@ import 'package:PiliPlus/utils/storage.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
-    show GlassContainer, LiquidRoundedSuperellipse;
+    show GlassContainer, LiquidGlassSettings, LiquidRoundedSuperellipse;
 import 'package:material_ui/material_ui.dart';
 import 'package:nativeapi/nativeapi.dart' as nativeapi;
 
@@ -198,6 +198,7 @@ class _MainAppState extends PopScopeState<MainApp>
             shape: const LiquidRoundedSuperellipse(borderRadius: 0),
             useOwnLayer: true,
             quality: currentGlassQuality(),
+            settings: LiquidGlassSettings.clear(context),
             child: bar,
           );
         });
@@ -228,6 +229,7 @@ class _MainAppState extends PopScopeState<MainApp>
             shape: const LiquidRoundedSuperellipse(borderRadius: 0),
             useOwnLayer: true,
             quality: currentGlassQuality(),
+            settings: LiquidGlassSettings.clear(context),
             child: bar,
           );
         });

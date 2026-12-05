@@ -5,7 +5,7 @@
 import 'package:PiliPlus/common/widgets/glass_surface.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
-    show GlassContainer, LiquidRoundedSuperellipse;
+    show GlassContainer, LiquidGlassSettings, LiquidRoundedSuperellipse;
 import 'package:material_ui/material_ui.dart';
 
 const double _kMaxLabelTextScaleFactor = 1.3;
@@ -119,6 +119,7 @@ class FloatingNavigationBar extends StatelessWidget {
         ),
         useOwnLayer: true,
         quality: currentGlassQuality(),
+        settings: LiquidGlassSettings.clear(context),
         child: content,
       );
     } else {

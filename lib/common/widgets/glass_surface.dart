@@ -33,7 +33,7 @@ class GlassSurface extends StatelessWidget {
     this.radius = 22,
     this.tint,
     this.fallbackColor,
-    this.clear = false,
+    this.clear = true,
   });
 
   final Widget child;
@@ -76,7 +76,7 @@ Widget glassFloating(
   double horizontal = 10,
   double vertical = 0,
   Color? fallbackColor,
-  bool clear = false,
+  bool clear = true,
 }) {
   return Obx(() {
     final glass = Appearance.instance.liquidGlass.value;
