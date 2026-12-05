@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
+    show GlassContainer, LiquidRoundedSuperellipse;
 import 'package:material_ui/material_ui.dart';
 
 const double _kMaxLabelTextScaleFactor = 1.3;
@@ -37,6 +39,7 @@ class FloatingNavigationBar extends StatelessWidget {
     this.labelTextStyle,
     this.labelPadding,
     this.bottomPadding = 8.0,
+    this.glass = false,
   }) : assert(destinations.length >= 2),
        assert(0 <= selectedIndex && selectedIndex < destinations.length);
 
@@ -55,6 +58,7 @@ class FloatingNavigationBar extends StatelessWidget {
   final WidgetStateProperty<TextStyle?>? labelTextStyle;
   final EdgeInsetsGeometry? labelPadding;
   final double bottomPadding;
+  final bool glass;
 
   VoidCallback _handleTap(int index) {
     return onDestinationSelected != null
@@ -74,6 +78,68 @@ class FloatingNavigationBar extends StatelessWidget {
 
     final padding = MediaQuery.viewPaddingOf(context);
 
+    final content = Padding(
+      padding: _kIndicatorPadding,
+      child: Row(
+        crossAxisAlignment: .stretch,
+        children: <Widget>[
+          for (int i = 0; i < destinations.length; i++)
+            Expanded(
+              child: _SelectableAnimatedBuilder(
+                duration: animationDuration,
+                isSelected: i == selectedIndex,
+                builder: (context, animation) {
+                  return _NavigationDestinationInfo(
+                    index: i,
+                    selectedIndex: selectedIndex,
+                    totalNumberOfDestinations: destinations.length,
+                    selectedAnimation: animation,
+                    labelBehavior: effectiveLabelBehavior,
+                    indicatorColor: indicatorColor,
+                    indicatorShape: indicatorShape,
+                    overlayColor: overlayColor,
+                    onTap: _handleTap(i),
+                    labelTextStyle: labelTextStyle,
+                    labelPadding: labelPadding,
+                    child: destinations[i],
+                  );
+                },
+              ),
+            ),
+        ],
+      ),
+    );
+
+    final Widget surface;
+    if (glass) {
+      surface = GlassContainer(
+        shape: const LiquidRoundedSuperellipse(
+          borderRadius: _kNavigationHeight / 2,
+        ),
+        useOwnLayer: true,
+        child: content,
+      );
+    } else {
+      surface = DecoratedBox(
+        decoration: ShapeDecoration(
+          color: ElevationOverlay.applySurfaceTint(
+            backgroundColor ??
+                navigationBarTheme.backgroundColor ??
+                defaults.backgroundColor!,
+            surfaceTintColor ??
+                navigationBarTheme.surfaceTintColor ??
+                defaults.surfaceTintColor,
+            elevation ?? navigationBarTheme.elevation ?? defaults.elevation!,
+          ),
+          shape: RoundedSuperellipseBorder(
+            side: defaults.borderSide,
+            borderRadius: _kBorderRadius,
+          ),
+        ),
+        child: content,
+      );
+    }
+
     return Padding(
       padding: .fromLTRB(
         padding.left,
@@ -84,54 +150,7 @@ class FloatingNavigationBar extends StatelessWidget {
       child: SizedBox(
         height: _kNavigationHeight,
         width: destinations.length * _kIndicatorWidth,
-        child: DecoratedBox(
-          decoration: ShapeDecoration(
-            color: ElevationOverlay.applySurfaceTint(
-              backgroundColor ??
-                  navigationBarTheme.backgroundColor ??
-                  defaults.backgroundColor!,
-              surfaceTintColor ??
-                  navigationBarTheme.surfaceTintColor ??
-                  defaults.surfaceTintColor,
-              elevation ?? navigationBarTheme.elevation ?? defaults.elevation!,
-            ),
-            shape: RoundedSuperellipseBorder(
-              side: defaults.borderSide,
-              borderRadius: _kBorderRadius,
-            ),
-          ),
-          child: Padding(
-            padding: _kIndicatorPadding,
-            child: Row(
-              crossAxisAlignment: .stretch,
-              children: <Widget>[
-                for (int i = 0; i < destinations.length; i++)
-                  Expanded(
-                    child: _SelectableAnimatedBuilder(
-                      duration: animationDuration,
-                      isSelected: i == selectedIndex,
-                      builder: (context, animation) {
-                        return _NavigationDestinationInfo(
-                          index: i,
-                          selectedIndex: selectedIndex,
-                          totalNumberOfDestinations: destinations.length,
-                          selectedAnimation: animation,
-                          labelBehavior: effectiveLabelBehavior,
-                          indicatorColor: indicatorColor,
-                          indicatorShape: indicatorShape,
-                          overlayColor: overlayColor,
-                          onTap: _handleTap(i),
-                          labelTextStyle: labelTextStyle,
-                          labelPadding: labelPadding,
-                          child: destinations[i],
-                        );
-                      },
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
+        child: surface,
       ),
     );
   }

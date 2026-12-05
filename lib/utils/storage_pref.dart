@@ -755,6 +755,18 @@ abstract final class Pref {
       !Platform.isIOS &&
       _setting.get(SettingBoxKey.dynamicColor, defaultValue: true);
 
+  static bool get enableLiquidGlass =>
+      _setting.get(SettingBoxKey.enableLiquidGlass, defaultValue: false);
+
+  static String? get bgHome => _setting.get(SettingBoxKey.bgHome);
+
+  static String? get bgDynamics => _setting.get(SettingBoxKey.bgDynamics);
+
+  static String? get bgVideo => _setting.get(SettingBoxKey.bgVideo);
+
+  static double get bgOpacity =>
+      _setting.get(SettingBoxKey.bgOpacity, defaultValue: 0.3);
+
   static bool get enableSystemProxy =>
       _setting.get(SettingBoxKey.enableSystemProxy, defaultValue: false);
 

@@ -370,6 +370,12 @@ List<SettingsModel> get styleSettings => [
     getTrailing: _themeTrailing,
   ),
   NormalModel(
+    onTap: (context, setState) => Get.toNamed('/backgroundGlass'),
+    leading: const Icon(Icons.wallpaper_outlined),
+    title: '背景与液态玻璃',
+    subtitle: '自定义主页、播放页、动态页背景及玻璃效果',
+  ),
+  NormalModel(
     onTap: _showMineTabsDialog,
     title: '我的页卡片',
     leading: const Icon(Icons.person_outline),

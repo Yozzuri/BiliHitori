@@ -11,6 +11,7 @@ import 'package:PiliPlus/pages/home/view.dart';
 import 'package:PiliPlus/pages/main/controller.dart';
 import 'package:PiliPlus/utils/android/bindings.g.dart';
 import 'package:PiliPlus/utils/app_scheme.dart';
+import 'package:PiliPlus/utils/appearance.dart';
 import 'package:PiliPlus/utils/desktop/tray_controller.dart';
 import 'package:PiliPlus/utils/desktop/window_controller.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
@@ -19,6 +20,8 @@ import 'package:PiliPlus/utils/platform_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
+    show GlassContainer, LiquidRoundedSuperellipse;
 import 'package:material_ui/material_ui.dart';
 import 'package:nativeapi/nativeapi.dart' as nativeapi;
 
@@ -154,6 +157,7 @@ class _MainAppState extends PopScopeState<MainApp>
       if (_mainController.floatingNavBar) {
         bottomNav = Obx(
           () => FloatingNavigationBar(
+            glass: Appearance.instance.liquidGlass.value,
             onDestinationSelected: _mainController.setIndex,
             selectedIndex: _mainController.selectedIndex.value,
             destinations: _mainController.navigationBars
@@ -168,9 +172,14 @@ class _MainAppState extends PopScopeState<MainApp>
           ),
         );
       } else if (_mainController.enableMYBar) {
-        bottomNav = Obx(
-          () => NavigationBar(
+        bottomNav = Obx(() {
+          final glass = Appearance.instance.liquidGlass.value;
+          final bar = NavigationBar(
             maintainBottomViewPadding: true,
+            backgroundColor: glass ? Colors.transparent : null,
+            surfaceTintColor: glass ? Colors.transparent : null,
+            shadowColor: glass ? Colors.transparent : null,
+            elevation: glass ? 0 : null,
             onDestinationSelected: _mainController.setIndex,
             selectedIndex: _mainController.selectedIndex.value,
             destinations: _mainController.navigationBars
@@ -182,17 +191,26 @@ class _MainAppState extends PopScopeState<MainApp>
                   ),
                 )
                 .toList(),
-          ),
-        );
+          );
+          if (!glass) return bar;
+          return GlassContainer(
+            shape: const LiquidRoundedSuperellipse(borderRadius: 0),
+            useOwnLayer: true,
+            child: bar,
+          );
+        });
       } else {
-        bottomNav = Obx(
-          () => BottomNavigationBar(
+        bottomNav = Obx(() {
+          final glass = Appearance.instance.liquidGlass.value;
+          final bar = BottomNavigationBar(
             currentIndex: _mainController.selectedIndex.value,
             onTap: _mainController.setIndex,
             iconSize: 16,
             selectedFontSize: 12,
             unselectedFontSize: 12,
             type: .fixed,
+            backgroundColor: glass ? Colors.transparent : null,
+            elevation: glass ? 0 : null,
             items: _mainController.navigationBars
                 .map(
                   (e) => BottomNavigationBarItem(
@@ -202,8 +220,14 @@ class _MainAppState extends PopScopeState<MainApp>
                   ),
                 )
                 .toList(),
-          ),
-        );
+          );
+          if (!glass) return bar;
+          return GlassContainer(
+            shape: const LiquidRoundedSuperellipse(borderRadius: 0),
+            useOwnLayer: true,
+            child: bar,
+          );
+        });
       }
 
       if (_mainController.hideBottomBar) {

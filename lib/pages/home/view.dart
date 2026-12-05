@@ -1,11 +1,14 @@
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_height_widget.dart';
+import 'package:PiliPlus/common/widgets/glass_surface.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
+import 'package:PiliPlus/common/widgets/page_background.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/pages/common/common_page.dart';
 import 'package:PiliPlus/pages/home/controller.dart';
 import 'package:PiliPlus/pages/main/controller.dart';
 import 'package:PiliPlus/pages/mine/controller.dart';
+import 'package:PiliPlus/utils/appearance.dart';
 import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:get/get.dart';
@@ -66,26 +69,37 @@ class _HomePageState extends CommonPageState<HomePage>
       );
       if (_homeController.hideTopBar &&
           _mainController.barHideType == .instant) {
-        tabBar = Material(
-          color: _colorScheme.surface,
-          child: tabBar,
+        tabBar = glassFloating(
+          tabBar,
+          radius: 21,
+          horizontal: 10,
+          fallbackColor: _colorScheme.surface,
         );
+      } else {
+        tabBar = glassFloating(tabBar, radius: 21, horizontal: 10);
       }
     } else {
       tabBar = const SizedBox(height: 6);
     }
-    return Column(
+    return Stack(
+      fit: StackFit.expand,
       children: [
-        if (!_mainController.useSideBar && MediaQuery.isPortraitOf(context))
-          customAppBar(),
-        tabBar,
-        Expanded(
-          child: onBuild(
-            tabBarView(
-              controller: _homeController.tabController,
-              children: _homeController.tabs.map((e) => e.page).toList(),
+        PageBackground(image: Appearance.instance.bgHome),
+        Column(
+          children: [
+            if (!_mainController.useSideBar &&
+                MediaQuery.isPortraitOf(context))
+              customAppBar(),
+            tabBar,
+            Expanded(
+              child: onBuild(
+                tabBarView(
+                  controller: _homeController.tabController,
+                  children: _homeController.tabs.map((e) => e.page).toList(),
+                ),
+              ),
             ),
-          ),
+          ],
         ),
       ],
     );
@@ -93,7 +107,7 @@ class _HomePageState extends CommonPageState<HomePage>
 
   Widget customAppBar() {
     const padding = EdgeInsets.fromLTRB(14, 6, 14, 0);
-    final child = Row(
+    final rawChild = Row(
       children: [
         searchBar(),
         const SizedBox(width: 4),
@@ -102,6 +116,7 @@ class _HomePageState extends CommonPageState<HomePage>
         userAvatar(colorScheme: _colorScheme, mainController: _mainController),
       ],
     );
+    final child = glassFloating(rawChild, radius: 24, horizontal: 2);
     if (_homeController.hideTopBar) {
       if (_mainController.barOffset case final barOffset?) {
         return Obx(
@@ -147,10 +162,12 @@ class _HomePageState extends CommonPageState<HomePage>
     return Expanded(
       child: SizedBox(
         height: 44,
-        child: Material(
-          borderRadius: borderRadius,
-          color: _colorScheme.onSecondaryContainer.withValues(alpha: 0.05),
-          child: InkWell(
+        child: Obx(() {
+          final glass = Appearance.instance.liquidGlass.value;
+          final field = Material(
+            borderRadius: borderRadius,
+            color: _colorScheme.onSecondaryContainer.withValues(alpha: 0.05),
+            child: InkWell(
             borderRadius: borderRadius,
             splashColor: _colorScheme.primaryContainer.withValues(
               alpha: 0.3,
@@ -184,7 +201,14 @@ class _HomePageState extends CommonPageState<HomePage>
               ],
             ),
           ),
-        ),
+          );
+          if (!glass) return field;
+          return GlassSurface(
+            radius: 22,
+            tint: _colorScheme.surface.withValues(alpha: .28),
+            child: field,
+          );
+        }),
       ),
     );
   }
