@@ -9,11 +9,21 @@ try {
 
     $commitHash = (git rev-parse HEAD).Trim()
 
+    if ($Arg -eq 'android') {
+        # Personal build numbering: 0.1.0, 0.1.1, 0.1.2, ... one patch per commit.
+        # Bump $versionBaseCount when you want to (re)start the series.
+        $versionBaseCount = 5668
+        $patch = $versionCode - $versionBaseCount
+        if ($patch -lt 0) {
+            $patch = 0
+        }
+        $versionName = "0.1.$patch"
+    }
+
     $updatedContent = foreach ($line in (Get-Content -Path 'pubspec.yaml' -Encoding UTF8)) {
         if ($line -match '^\s*version:\s*([\d\.]+)') {
-            $versionName = $matches[1]
-            if ($Arg -eq 'android') {
-                $versionName += '-' + $commitHash.Substring(0, 9)
+            if ($null -eq $versionName) {
+                $versionName = $matches[1]
             }
             "version: $versionName+$versionCode"
         }
