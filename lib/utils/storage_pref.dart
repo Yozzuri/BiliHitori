@@ -758,6 +758,9 @@ abstract final class Pref {
   static bool get enableLiquidGlass =>
       _setting.get(SettingBoxKey.enableLiquidGlass, defaultValue: false);
 
+  static int get glassQuality =>
+      _setting.get(SettingBoxKey.glassQuality, defaultValue: 1);
+
   static String? get bgHome => _setting.get(SettingBoxKey.bgHome);
 
   static String? get bgDynamics => _setting.get(SettingBoxKey.bgDynamics);

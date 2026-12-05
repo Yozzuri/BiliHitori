@@ -9,10 +9,18 @@ import 'package:material_ui/material_ui.dart';
 /// It always paints an opaque base color, so pages can safely become
 /// transparent and rely on this layer even when no custom image is set.
 class PageBackground extends StatelessWidget {
-  const PageBackground({super.key, required this.image});
+  const PageBackground({
+    super.key,
+    required this.image,
+    this.fit = BoxFit.cover,
+  });
 
   /// The reactive image path holder (home / dynamics / video).
   final RxnString image;
+
+  /// How the image fills the page. Use [BoxFit.fitHeight] to keep the image's
+  /// top and bottom edges visible (scales with the available height).
+  final BoxFit fit;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +43,7 @@ class PageBackground extends StatelessWidget {
             opacity: opacity,
             child: Image.file(
               File(path),
-              fit: BoxFit.cover,
+              fit: fit,
               gaplessPlayback: true,
               errorBuilder: (_, __, ___) => const SizedBox.shrink(),
             ),

@@ -67,7 +67,10 @@ abstract final class ThemeUtils {
         titleSpacing: 0,
         centerTitle: false,
         scrolledUnderElevation: 0,
-        backgroundColor: colorScheme.surface,
+        backgroundColor: Pref.enableLiquidGlass
+            ? Colors.transparent
+            : colorScheme.surface,
+        surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
           fontSize: 16,
           fontWeight: fontWeight,

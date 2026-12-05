@@ -74,9 +74,10 @@ class _HomePageState extends CommonPageState<HomePage>
           radius: 21,
           horizontal: 10,
           fallbackColor: _colorScheme.surface,
+          clear: true,
         );
       } else {
-        tabBar = glassFloating(tabBar, radius: 21, horizontal: 10);
+        tabBar = glassFloating(tabBar, radius: 21, horizontal: 10, clear: true);
       }
     } else {
       tabBar = const SizedBox(height: 6);
@@ -116,7 +117,7 @@ class _HomePageState extends CommonPageState<HomePage>
         userAvatar(colorScheme: _colorScheme, mainController: _mainController),
       ],
     );
-    final child = glassFloating(rawChild, radius: 24, horizontal: 2);
+    final child = glassFloating(rawChild, radius: 24, horizontal: 2, clear: true);
     if (_homeController.hideTopBar) {
       if (_mainController.barOffset case final barOffset?) {
         return Obx(
@@ -205,7 +206,8 @@ class _HomePageState extends CommonPageState<HomePage>
           if (!glass) return field;
           return GlassSurface(
             radius: 22,
-            tint: _colorScheme.surface.withValues(alpha: .28),
+            tint: _colorScheme.surface.withValues(alpha: .18),
+            clear: true,
             child: field,
           );
         }),

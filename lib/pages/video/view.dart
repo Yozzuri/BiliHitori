@@ -7,6 +7,7 @@ import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
+import 'package:PiliPlus/common/widgets/glass_surface.dart';
 import 'package:PiliPlus/common/widgets/page_background.dart';
 import 'package:PiliPlus/common/widgets/route_aware_mixin.dart';
 import 'package:PiliPlus/common/widgets/scaffold/mini_scaffold.dart';
@@ -1296,7 +1297,10 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     final background = Stack(
       fit: StackFit.expand,
       children: [
-        PageBackground(image: Appearance.instance.bgVideo),
+        PageBackground(
+          image: Appearance.instance.bgVideo,
+          fit: BoxFit.fitHeight,
+        ),
         child,
       ],
     );
@@ -1384,7 +1388,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       );
     }
 
-    return DecoratedBox(
+    return glassFloating(
+      DecoratedBox(
       decoration: BoxDecoration(
         border: Border(
           bottom: BorderSide(
@@ -1458,6 +1463,10 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           ],
         ),
       ),
+      ),
+        radius: 16,
+        horizontal: 8,
+        clear: true,
     );
   }
 

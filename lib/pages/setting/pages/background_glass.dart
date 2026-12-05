@@ -1,8 +1,10 @@
 import 'dart:io';
 
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:PiliPlus/pages/setting/widgets/select_dialog.dart';
 import 'package:PiliPlus/pages/setting/widgets/switch_item.dart';
 import 'package:PiliPlus/utils/appearance.dart';
+import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:PiliPlus/utils/path_utils.dart';
 import 'package:PiliPlus/utils/storage.dart';
 import 'package:PiliPlus/utils/storage_key.dart';
@@ -103,7 +105,32 @@ class _BackgroundGlassPageState extends State<BackgroundGlassPage> {
             subtitle: '为底栏、搜索框、分类栏启用 iOS 风格液态玻璃，并让顶栏悬浮',
             leading: const Icon(Icons.blur_on),
             setKey: SettingBoxKey.enableLiquidGlass,
-            onChanged: (value) => _appearance.liquidGlass.value = value,
+            onChanged: (value) {
+              _appearance.liquidGlass.value = value;
+              Get.updateMyAppTheme();
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.tune),
+            title: const Text('液态玻璃质量'),
+            subtitle: Obx(() => Text('当前：${_appearance.qualityLevel.label}')),
+            onTap: () async {
+              final result = await showDialog<GlassQualityLevel>(
+                context: context,
+                builder: (context) => SelectDialog<GlassQualityLevel>(
+                  title: '液态玻璃质量',
+                  value: _appearance.qualityLevel,
+                  values: GlassQualityLevel.values
+                      .map((e) => (e, e.label))
+                      .toList(),
+                ),
+              );
+              if (result != null) {
+                final index = result.index;
+                await GStorage.setting.put(SettingBoxKey.glassQuality, index);
+                _appearance.glassQuality.value = index;
+              }
+            },
           ),
           const Divider(height: 1),
           _backgroundTile(

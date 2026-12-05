@@ -1,8 +1,18 @@
 import 'package:PiliPlus/utils/appearance.dart';
 import 'package:get/get.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
-    show GlassContainer, LiquidRoundedSuperellipse;
+    show
+        GlassContainer,
+        GlassQuality,
+        LiquidGlassSettings,
+        LiquidRoundedSuperellipse;
 import 'package:material_ui/material_ui.dart';
+
+GlassQuality _glassQualityOf(GlassQualityLevel level) => switch (level) {
+  GlassQualityLevel.minimal => GlassQuality.minimal,
+  GlassQualityLevel.standard => GlassQuality.standard,
+  GlassQualityLevel.premium => GlassQuality.premium,
+};
 
 /// A real "liquid glass" surface backed by the community
 /// `liquid_glass_widgets` package (Apple iOS 26/27 style: refraction, frost,
@@ -18,6 +28,7 @@ class GlassSurface extends StatelessWidget {
     this.radius = 22,
     this.tint,
     this.fallbackColor,
+    this.clear = false,
   });
 
   final Widget child;
@@ -25,16 +36,23 @@ class GlassSurface extends StatelessWidget {
   final Color? tint;
   final Color? fallbackColor;
 
+  /// Use Apple's "clear" glass material (more transparent) instead of the
+  /// regular tinted material. Used for top bars so the page shows through.
+  final bool clear;
+
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      if (!Appearance.instance.liquidGlass.value) {
+      final glass = Appearance.instance.liquidGlass.value;
+      if (!glass) {
         if (fallbackColor == null) return child;
         return ColoredBox(color: fallbackColor!, child: child);
       }
       return GlassContainer(
         shape: LiquidRoundedSuperellipse(borderRadius: radius),
         useOwnLayer: true,
+        quality: _glassQualityOf(Appearance.instance.qualityLevel),
+        settings: clear ? LiquidGlassSettings.clear(context) : null,
         color: tint,
         clipBehavior: Clip.antiAlias,
         child: child,
@@ -53,9 +71,11 @@ Widget glassFloating(
   double horizontal = 10,
   double vertical = 0,
   Color? fallbackColor,
+  bool clear = false,
 }) {
   return Obx(() {
-    if (!Appearance.instance.liquidGlass.value) {
+    final glass = Appearance.instance.liquidGlass.value;
+    if (!glass) {
       return fallbackColor == null
           ? child
           : ColoredBox(color: fallbackColor, child: child);
@@ -65,6 +85,8 @@ Widget glassFloating(
       child: GlassContainer(
         shape: LiquidRoundedSuperellipse(borderRadius: radius),
         useOwnLayer: true,
+        quality: _glassQualityOf(Appearance.instance.qualityLevel),
+        settings: clear ? LiquidGlassSettings.clear(context) : null,
         clipBehavior: Clip.antiAlias,
         child: child,
       ),

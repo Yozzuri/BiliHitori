@@ -13,6 +13,7 @@ import 'package:PiliPlus/pages/common/reply/reply_footer_mixin.dart';
 import 'package:PiliPlus/pages/common/reply/vote/reply_vote_item.dart';
 import 'package:PiliPlus/pages/video/reply/controller.dart';
 import 'package:PiliPlus/pages/video/reply/widgets/reply_item_grpc.dart';
+import 'package:PiliPlus/utils/appearance.dart';
 import 'package:PiliPlus/utils/feed_back.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -79,8 +80,11 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
             physics: const AlwaysScrollableScrollPhysics(),
             key: const PageStorageKey(_VideoReplyPanelState),
             slivers: [
-              SliverFloatingHeaderWidget(
-                backgroundColor: colorScheme.surface,
+              Obx(
+                () => SliverFloatingHeaderWidget(
+                backgroundColor: Appearance.instance.liquidGlass.value
+                    ? Colors.transparent
+                    : colorScheme.surface,
                 child: Padding(
                   padding: const .fromLTRB(12, 2.5, 6, 2.5),
                   child: Obx(() {
@@ -112,6 +116,7 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                     );
                   }),
                 ),
+              ),
               ),
               Obx(() => _buildBody(controller.loadingState.value)),
             ],

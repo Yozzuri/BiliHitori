@@ -260,6 +260,7 @@ abstract final class SettingBoxKey {
       appFont = 'appFont',
       foldDepth = 'foldDepth',
       enableLiquidGlass = 'enableLiquidGlass',
+      glassQuality = 'glassQuality',
       bgHome = 'bgHome',
       bgDynamics = 'bgDynamics',
       bgVideo = 'bgVideo',
