@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import 'package:PiliPlus/common/widgets/glass_surface.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show GlassContainer, LiquidRoundedSuperellipse;
@@ -117,6 +118,7 @@ class FloatingNavigationBar extends StatelessWidget {
           borderRadius: _kNavigationHeight / 2,
         ),
         useOwnLayer: true,
+        quality: currentGlassQuality(),
         child: content,
       );
     } else {

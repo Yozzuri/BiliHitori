@@ -1389,7 +1389,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     }
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
       child: Row(
         children: [
           Expanded(
@@ -1413,7 +1413,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                     ),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 12),
           glassFloating(
             SizedBox(
               height: 45,

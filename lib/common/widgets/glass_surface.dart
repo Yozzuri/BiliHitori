@@ -14,6 +14,11 @@ GlassQuality _glassQualityOf(GlassQualityLevel level) => switch (level) {
   GlassQualityLevel.premium => GlassQuality.premium,
 };
 
+/// Current glass rendering quality (premium by default), for call sites that
+/// build a [GlassContainer] directly.
+GlassQuality currentGlassQuality() =>
+    _glassQualityOf(Appearance.instance.qualityLevel);
+
 /// A real "liquid glass" surface backed by the community
 /// `liquid_glass_widgets` package (Apple iOS 26/27 style: refraction, frost,
 /// rim highlight and tint), instead of a plain backdrop blur.

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/floating_navigation_bar.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
+import 'package:PiliPlus/common/widgets/glass_surface.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/main_layout.dart';
 import 'package:PiliPlus/common/widgets/route_aware_mixin.dart';
@@ -196,6 +197,7 @@ class _MainAppState extends PopScopeState<MainApp>
           return GlassContainer(
             shape: const LiquidRoundedSuperellipse(borderRadius: 0),
             useOwnLayer: true,
+            quality: currentGlassQuality(),
             child: bar,
           );
         });
@@ -225,6 +227,7 @@ class _MainAppState extends PopScopeState<MainApp>
           return GlassContainer(
             shape: const LiquidRoundedSuperellipse(borderRadius: 0),
             useOwnLayer: true,
+            quality: currentGlassQuality(),
             child: bar,
           );
         });
