@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui' show ImageFilter;
 
 import 'package:PiliPlus/utils/appearance.dart';
 import 'package:PiliPlus/utils/theme_utils.dart';
@@ -62,4 +63,29 @@ class GlobalBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => GlobalPageBackground(child: child);
+}
+
+/// Global overlay mask used by FlutterSmartDialog: blurs whatever is behind a
+/// dialog / bottom sheet / menu, with an adjustable strength.
+class OverlayMask extends StatelessWidget {
+  const OverlayMask({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      final blur = Appearance.instance.overlayBlur.value
+          .clamp(0.0, 40.0)
+          .toDouble();
+      Widget content = ColoredBox(
+        color: Colors.black.withValues(alpha: .30),
+      );
+      if (blur > 0) {
+        content = BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+          child: content,
+        );
+      }
+      return SizedBox.expand(child: content);
+    });
+  }
 }

@@ -169,6 +169,20 @@ class _BackgroundGlassPageState extends State<BackgroundGlassPage> {
               ),
             ),
           ),
+          ListTile(
+            leading: const Icon(Icons.blur_on),
+            title: const Text('浮层模糊强度'),
+            subtitle: Obx(
+              () => Slider(
+                value: _appearance.overlayBlur.value,
+                min: 0,
+                max: 30,
+                onChanged: (value) => _appearance.overlayBlur.value = value,
+                onChangeEnd: (value) =>
+                    GStorage.setting.put(SettingBoxKey.overlayBlur, value),
+              ),
+            ),
+          ),
         ],
       ),
     );

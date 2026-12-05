@@ -26,6 +26,7 @@ class Appearance {
   final RxnString bgGlobal = RxnString(Pref.bgGlobal);
   final RxDouble bgOpacity = Pref.bgOpacity.obs;
   final RxDouble bgScrim = Pref.bgScrim.obs;
+  final RxDouble overlayBlur = Pref.overlayBlur.obs;
 
   /// Whether the absolutely-global background image should be shown right now.
   /// Pure-black theme disables it.
@@ -47,5 +48,6 @@ class Appearance {
     bgGlobal.value = Pref.bgGlobal;
     bgOpacity.value = Pref.bgOpacity;
     bgScrim.value = Pref.bgScrim;
+    overlayBlur.value = Pref.overlayBlur;
   }
 }

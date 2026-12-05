@@ -768,6 +768,9 @@ abstract final class Pref {
   static double get bgScrim =>
       _setting.get(SettingBoxKey.bgScrim, defaultValue: 0.25);
 
+  static double get overlayBlur =>
+      _setting.get(SettingBoxKey.overlayBlur, defaultValue: 14);
+
   static String? get bgHome => _setting.get(SettingBoxKey.bgHome);
 
   static String? get bgDynamics => _setting.get(SettingBoxKey.bgDynamics);

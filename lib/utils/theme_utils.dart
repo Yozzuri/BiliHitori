@@ -57,6 +57,11 @@ abstract final class ThemeUtils {
       );
     }
 
+    final overlayBg =
+        Pref.bgGlobal != null && !(isDark && Pref.isPureBlackTheme)
+        ? colorScheme.surface.withValues(alpha: 0.86)
+        : colorScheme.surface;
+
     final theme = ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
@@ -97,6 +102,7 @@ abstract final class ThemeUtils {
         ),
       ),
       popupMenuTheme: PopupMenuThemeData(
+        color: overlayBg,
         surfaceTintColor: isDark ? colorScheme.surfaceContainerHighest : null,
       ),
       cardTheme: CardThemeData(
@@ -120,11 +126,11 @@ abstract final class ThemeUtils {
           fontFamily: fontFamily,
           color: colorScheme.onSurface,
         ),
-        backgroundColor: colorScheme.surface,
+        backgroundColor: overlayBg,
         constraints: const BoxConstraints(minWidth: 280, maxWidth: 420),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: colorScheme.surface,
+        backgroundColor: overlayBg,
         shape: const RoundedRectangleBorder(
           borderRadius: Style.bottomSheetRadius,
         ),

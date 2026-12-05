@@ -263,6 +263,7 @@ abstract final class SettingBoxKey {
       glassQuality = 'glassQuality',
       bgGlobal = 'bgGlobal',
       bgScrim = 'bgScrim',
+      overlayBlur = 'overlayBlur',
       bgHome = 'bgHome',
       bgDynamics = 'bgDynamics',
       bgVideo = 'bgVideo',
