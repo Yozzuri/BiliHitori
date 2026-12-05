@@ -1,8 +1,4 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:PiliPlus/common/widgets/view_safe_area.dart';
-import 'package:PiliPlus/utils/appearance.dart';
-import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppBarAni extends StatelessWidget {
@@ -53,9 +49,9 @@ class AppBarAni extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
-      final glass = Appearance.instance.liquidGlass.value;
-      Widget content = DecoratedBox(
+    return SlideTransition(
+      position: controller.drive(isTop ? _topPos : _bottomPos),
+      child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: isTop ? _topDecoration : _bottomDecoration,
         ),
@@ -66,17 +62,7 @@ class AppBarAni extends StatelessWidget {
                 right: isFullScreen,
                 child: child,
               ),
-      );
-      if (glass) {
-        content = BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-          child: content,
-        );
-      }
-      return SlideTransition(
-        position: controller.drive(isTop ? _topPos : _bottomPos),
-        child: content,
-      );
-    });
+      ),
+    );
   }
 }

@@ -1,5 +1,3 @@
-import 'package:PiliPlus/common/widgets/glass_surface.dart';
-import 'package:PiliPlus/common/widgets/page_background.dart';
 import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
 import 'package:PiliPlus/http/loading_state.dart';
 import 'package:PiliPlus/models/common/dynamic/dynamics_type.dart';
@@ -11,7 +9,6 @@ import 'package:PiliPlus/pages/dynamics/widgets/up_panel.dart';
 import 'package:PiliPlus/pages/dynamics_create/view.dart';
 import 'package:PiliPlus/pages/dynamics_tab/view.dart';
 import 'package:PiliPlus/pages/main/controller.dart';
-import 'package:PiliPlus/utils/appearance.dart';
 import 'package:PiliPlus/utils/extension/get_ext.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide DraggableScrollableSheet;
@@ -168,19 +165,13 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
         actions = const EndDrawerButton();
     }
 
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        PageBackground(image: Appearance.instance.bgDynamics),
-        Scaffold(
+    return Scaffold(
       primary: false,
       resizeToAvoidBottomInset: false,
       backgroundColor: Colors.transparent,
       appBar: PreferredSize(
         preferredSize: const .fromHeight(50),
-        child: GlassSurface(
-          fallbackColor: Colors.transparent,
-          child: Row(
+        child: Row(
           children: [
             ?leading,
             Expanded(
@@ -209,14 +200,11 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
             ),
             actions,
           ],
-          ),
         ),
       ),
       drawer: drawer,
       endDrawer: endDrawer,
       body: onBuild(child),
-        ),
-      ],
     );
   }
 }

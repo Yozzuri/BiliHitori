@@ -5,10 +5,8 @@ import 'package:PiliPlus/common/assets.dart';
 import 'package:PiliPlus/common/style.dart';
 import 'package:PiliPlus/common/widgets/custom_icon.dart';
 import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
-import 'package:PiliPlus/common/widgets/glass_surface.dart';
 import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
 import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
-import 'package:PiliPlus/common/widgets/page_background.dart';
 import 'package:PiliPlus/common/widgets/route_aware_mixin.dart';
 import 'package:PiliPlus/common/widgets/scaffold/mini_scaffold.dart';
 import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
@@ -60,7 +58,6 @@ import 'package:PiliPlus/services/shutdown_timer_service.dart'
     show shutdownTimerService;
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/android/bindings.g.dart';
-import 'package:PiliPlus/utils/appearance.dart';
 import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
 import 'package:PiliPlus/utils/extension/theme_ext.dart';
 import 'package:PiliPlus/utils/image_utils.dart';
@@ -499,7 +496,6 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       () {
         final isFullScreen = this.isFullScreen;
         return SimpleScaffold(
-          backgroundColor: Colors.transparent,
           appBar: removeAppBar(isFullScreen)
               ? null
               : Obx(
@@ -642,11 +638,10 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     );
     return Opacity(
       opacity: videoDetailController.scrollRatio.value,
-      child: GlassSurface(
-        fallbackColor: colorScheme.surface,
-        child: Container(
-          alignment: .topCenter,
-          child: SizedBox(
+      child: Container(
+        color: colorScheme.surface,
+        alignment: .topCenter,
+        child: SizedBox(
           height: kToolbarHeight,
           child: Stack(
             clipBehavior: .none,
@@ -715,7 +710,6 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
           ),
         ),
       ),
-        ),
     );
   }
 
@@ -765,7 +759,6 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
     () {
       final isFullScreen = this.isFullScreen;
       return SimpleScaffold(
-        backgroundColor: Colors.transparent,
         appBar: removeAppBar(isFullScreen)
             ? null
             : SimpleAppBar(
@@ -997,7 +990,6 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
   Widget get childWhenDisabledAlmostSquare => Obx(() {
     final isFullScreen = this.isFullScreen;
     return SimpleScaffold(
-      backgroundColor: Colors.transparent,
       appBar: removeAppBar(isFullScreen)
           ? null
           : SimpleAppBar(
@@ -1296,16 +1288,9 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
         child: child,
       );
     }
-    final background = Stack(
-      fit: StackFit.expand,
-      children: [
-        PageBackground(image: Appearance.instance.bgVideo),
-        child,
-      ],
-    );
     return videoDetailController.plPlayerController.darkVideoPage
-        ? Theme(data: theme, child: background)
-        : background;
+        ? Theme(data: theme, child: child)
+        : child;
   }
 
   Widget buildTabBar({

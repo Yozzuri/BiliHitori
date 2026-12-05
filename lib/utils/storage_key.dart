@@ -258,12 +258,7 @@ abstract final class SettingBoxKey {
       liveCdnUrl = 'liveCdnUrl',
       saveReply = 'saveReply',
       appFont = 'appFont',
-      foldDepth = 'foldDepth',
-      enableLiquidGlass = 'enableLiquidGlass',
-      bgHome = 'bgHome',
-      bgDynamics = 'bgDynamics',
-      bgVideo = 'bgVideo',
-      bgOpacity = 'bgOpacity';
+      foldDepth = 'foldDepth';
 }
 
 abstract final class LocalCacheKey {
