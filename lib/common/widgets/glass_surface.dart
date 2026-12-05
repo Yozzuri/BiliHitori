@@ -19,6 +19,12 @@ GlassQuality _glassQualityOf(GlassQualityLevel level) => switch (level) {
 GlassQuality currentGlassQuality() =>
     _glassQualityOf(Appearance.instance.qualityLevel);
 
+/// The single visual style used whenever liquid glass is enabled: Apple's
+/// "clear" material. The low / standard / premium setting only changes the
+/// rendering precision, never the look.
+LiquidGlassSettings glassStyle(BuildContext context) =>
+    LiquidGlassSettings.clear(context);
+
 /// A real "liquid glass" surface backed by the community
 /// `liquid_glass_widgets` package (Apple iOS 26/27 style: refraction, frost,
 /// rim highlight and tint), instead of a plain backdrop blur.
@@ -33,17 +39,12 @@ class GlassSurface extends StatelessWidget {
     this.radius = 22,
     this.tint,
     this.fallbackColor,
-    this.clear = true,
   });
 
   final Widget child;
   final double radius;
   final Color? tint;
   final Color? fallbackColor;
-
-  /// Use Apple's "clear" glass material (more transparent) instead of the
-  /// regular tinted material. Used for top bars so the page shows through.
-  final bool clear;
 
   @override
   Widget build(BuildContext context) {
@@ -53,11 +54,12 @@ class GlassSurface extends StatelessWidget {
         if (fallbackColor == null) return child;
         return ColoredBox(color: fallbackColor!, child: child);
       }
+      final quality = _glassQualityOf(Appearance.instance.qualityLevel);
       return GlassContainer(
         shape: LiquidRoundedSuperellipse(borderRadius: radius),
         useOwnLayer: true,
-        quality: _glassQualityOf(Appearance.instance.qualityLevel),
-        settings: clear ? LiquidGlassSettings.clear(context) : null,
+        quality: quality,
+        settings: glassStyle(context),
         color: tint,
         clipBehavior: Clip.antiAlias,
         child: child,
@@ -76,7 +78,6 @@ Widget glassFloating(
   double horizontal = 10,
   double vertical = 0,
   Color? fallbackColor,
-  bool clear = true,
 }) {
   return Obx(() {
     final glass = Appearance.instance.liquidGlass.value;
@@ -93,7 +94,7 @@ Widget glassFloating(
           shape: LiquidRoundedSuperellipse(borderRadius: radius),
           useOwnLayer: true,
           quality: quality,
-          settings: clear ? LiquidGlassSettings.clear(context) : null,
+          settings: glassStyle(context),
           clipBehavior: Clip.antiAlias,
           child: child,
         ),

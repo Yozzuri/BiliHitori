@@ -211,7 +211,6 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
           ),
           radius: 25,
           horizontal: 10,
-          clear: true,
         ),
       ),
       drawer: drawer,

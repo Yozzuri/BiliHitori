@@ -74,10 +74,9 @@ class _HomePageState extends CommonPageState<HomePage>
           radius: 21,
           horizontal: 10,
           fallbackColor: _colorScheme.surface,
-          clear: true,
         );
       } else {
-        tabBar = glassFloating(tabBar, radius: 21, horizontal: 10, clear: true);
+        tabBar = glassFloating(tabBar, radius: 21, horizontal: 10);
       }
     } else {
       tabBar = const SizedBox(height: 6);
@@ -115,7 +114,6 @@ class _HomePageState extends CommonPageState<HomePage>
             searchBar(),
             radius: 22,
             horizontal: 0,
-            clear: true,
           ),
         ),
         const SizedBox(width: 8),
@@ -133,7 +131,6 @@ class _HomePageState extends CommonPageState<HomePage>
           ),
           radius: 22,
           horizontal: 0,
-          clear: true,
         ),
       ],
     );
