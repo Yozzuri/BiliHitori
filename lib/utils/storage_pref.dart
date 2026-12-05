@@ -761,6 +761,10 @@ abstract final class Pref {
   static int get glassQuality =>
       _setting.get(SettingBoxKey.glassQuality, defaultValue: 2);
 
+  static String? get bgGlobal =>
+      _setting.get(SettingBoxKey.bgGlobal) ??
+      _setting.get(SettingBoxKey.bgHome);
+
   static String? get bgHome => _setting.get(SettingBoxKey.bgHome);
 
   static String? get bgDynamics => _setting.get(SettingBoxKey.bgDynamics);

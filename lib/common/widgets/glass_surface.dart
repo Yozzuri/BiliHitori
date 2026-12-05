@@ -4,6 +4,7 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show
         GlassContainer,
         GlassQuality,
+        LiquidGlassLayer,
         LiquidGlassSettings,
         LiquidRoundedSuperellipse;
 import 'package:material_ui/material_ui.dart';
@@ -20,10 +21,37 @@ GlassQuality currentGlassQuality() =>
     _glassQualityOf(Appearance.instance.qualityLevel);
 
 /// The single visual style used whenever liquid glass is enabled: Apple's
-/// "clear" material. The low / standard / premium setting only changes the
-/// rendering precision, never the look.
-LiquidGlassSettings glassStyle(BuildContext context) =>
-    LiquidGlassSettings.clear(context);
+/// "clear" material, tinted with the current interface accent color so the
+/// whole glass follows the app theme. The low / standard / premium setting
+/// only changes rendering precision, never the look.
+LiquidGlassSettings glassStyle(BuildContext context) {
+  final scheme = Theme.of(context).colorScheme;
+  return LiquidGlassSettings.clear(context).copyWith(
+    glassColor: scheme.primary.withValues(alpha: .16),
+    // A little extra blur/frost so text and icons on top of the glass stay
+    // readable over busy backdrops (clear glass is almost fully transparent).
+    blur: 7,
+    frost: 0.22,
+  );
+}
+
+/// Shares one backdrop sample between several sibling glass surfaces. Put this
+/// around a group of [glassFloating]/[GlassSurface] calls that pass
+/// `useOwnLayer: false`, otherwise every surface pays for its own full-screen
+/// backdrop copy (the main cause of poor performance).
+class GlassGroup extends StatelessWidget {
+  const GlassGroup({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Obx(() {
+      if (!Appearance.instance.liquidGlass.value) return child;
+      return LiquidGlassLayer(settings: glassStyle(context), child: child);
+    });
+  }
+}
 
 /// A real "liquid glass" surface backed by the community
 /// `liquid_glass_widgets` package (Apple iOS 26/27 style: refraction, frost,
@@ -39,12 +67,14 @@ class GlassSurface extends StatelessWidget {
     this.radius = 22,
     this.tint,
     this.fallbackColor,
+    this.useOwnLayer = true,
   });
 
   final Widget child;
   final double radius;
   final Color? tint;
   final Color? fallbackColor;
+  final bool useOwnLayer;
 
   @override
   Widget build(BuildContext context) {
@@ -57,9 +87,9 @@ class GlassSurface extends StatelessWidget {
       final quality = _glassQualityOf(Appearance.instance.qualityLevel);
       return GlassContainer(
         shape: LiquidRoundedSuperellipse(borderRadius: radius),
-        useOwnLayer: true,
+        useOwnLayer: useOwnLayer,
         quality: quality,
-        settings: glassStyle(context),
+        settings: useOwnLayer ? glassStyle(context) : null,
         color: tint,
         clipBehavior: Clip.antiAlias,
         child: child,
@@ -78,6 +108,7 @@ Widget glassFloating(
   double horizontal = 10,
   double vertical = 0,
   Color? fallbackColor,
+  bool useOwnLayer = true,
 }) {
   return Obx(() {
     final glass = Appearance.instance.liquidGlass.value;
@@ -92,9 +123,9 @@ Widget glassFloating(
       child: Builder(
         builder: (context) => GlassContainer(
           shape: LiquidRoundedSuperellipse(borderRadius: radius),
-          useOwnLayer: true,
+          useOwnLayer: useOwnLayer,
           quality: quality,
-          settings: glassStyle(context),
+          settings: useOwnLayer ? glassStyle(context) : null,
           clipBehavior: Clip.antiAlias,
           child: child,
         ),

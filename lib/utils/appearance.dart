@@ -22,9 +22,7 @@ class Appearance {
 
   final RxBool liquidGlass = Pref.enableLiquidGlass.obs;
   final RxInt glassQuality = Pref.glassQuality.obs;
-  final RxnString bgHome = RxnString(Pref.bgHome);
-  final RxnString bgDynamics = RxnString(Pref.bgDynamics);
-  final RxnString bgVideo = RxnString(Pref.bgVideo);
+  final RxnString bgGlobal = RxnString(Pref.bgGlobal);
   final RxDouble bgOpacity = Pref.bgOpacity.obs;
 
   GlassQualityLevel get qualityLevel {
@@ -36,9 +34,7 @@ class Appearance {
   void reload() {
     liquidGlass.value = Pref.enableLiquidGlass;
     glassQuality.value = Pref.glassQuality;
-    bgHome.value = Pref.bgHome;
-    bgDynamics.value = Pref.bgDynamics;
-    bgVideo.value = Pref.bgVideo;
+    bgGlobal.value = Pref.bgGlobal;
     bgOpacity.value = Pref.bgOpacity;
   }
 }

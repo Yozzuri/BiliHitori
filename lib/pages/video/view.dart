@@ -1298,7 +1298,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       fit: StackFit.expand,
       children: [
         PageBackground(
-          image: Appearance.instance.bgVideo,
+          image: Appearance.instance.bgGlobal,
           fit: BoxFit.fitHeight,
         ),
         child,
@@ -1388,7 +1388,8 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
       );
     }
 
-    return Padding(
+    return GlassGroup(
+      child: Padding(
       padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
       child: Row(
         children: [
@@ -1409,6 +1410,7 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
                       ),
                       radius: 24,
                       horizontal: 0,
+                      useOwnLayer: false,
                     ),
             ),
           ),
@@ -1471,8 +1473,10 @@ class _VideoDetailPageVState extends State<VideoDetailPageV>
             ),
             radius: 24,
             horizontal: 0,
+            useOwnLayer: false,
           ),
         ],
+      ),
       ),
     );
   }

@@ -74,9 +74,10 @@ class _HomePageState extends CommonPageState<HomePage>
           radius: 21,
           horizontal: 10,
           fallbackColor: _colorScheme.surface,
+          useOwnLayer: false,
         );
       } else {
-        tabBar = glassFloating(tabBar, radius: 21, horizontal: 10);
+        tabBar = glassFloating(tabBar, radius: 21, horizontal: 10, useOwnLayer: false);
       }
     } else {
       tabBar = const SizedBox(height: 6);
@@ -84,13 +85,19 @@ class _HomePageState extends CommonPageState<HomePage>
     return Stack(
       fit: StackFit.expand,
       children: [
-        PageBackground(image: Appearance.instance.bgHome),
+        PageBackground(image: Appearance.instance.bgGlobal),
         Column(
           children: [
-            if (!_mainController.useSideBar &&
-                MediaQuery.isPortraitOf(context))
-              customAppBar(),
-            tabBar,
+            GlassGroup(
+              child: Column(
+                children: [
+                  if (!_mainController.useSideBar &&
+                      MediaQuery.isPortraitOf(context))
+                    customAppBar(),
+                  tabBar,
+                ],
+              ),
+            ),
             Expanded(
               child: onBuild(
                 tabBarView(
@@ -114,6 +121,7 @@ class _HomePageState extends CommonPageState<HomePage>
             searchBar(),
             radius: 22,
             horizontal: 0,
+            useOwnLayer: false,
           ),
         ),
         const SizedBox(width: 8),
@@ -131,6 +139,7 @@ class _HomePageState extends CommonPageState<HomePage>
           ),
           radius: 22,
           horizontal: 0,
+          useOwnLayer: false,
         ),
       ],
     );

@@ -171,7 +171,7 @@ class _DynamicsPageState extends CommonPageState<DynamicsPage>
     return Stack(
       fit: StackFit.expand,
       children: [
-        PageBackground(image: Appearance.instance.bgDynamics),
+        PageBackground(image: Appearance.instance.bgGlobal),
         Scaffold(
       primary: false,
       resizeToAvoidBottomInset: false,

@@ -134,19 +134,9 @@ class _BackgroundGlassPageState extends State<BackgroundGlassPage> {
           ),
           const Divider(height: 1),
           _backgroundTile(
-            title: '主页背景',
-            key: SettingBoxKey.bgHome,
-            target: _appearance.bgHome,
-          ),
-          _backgroundTile(
-            title: '动态页背景',
-            key: SettingBoxKey.bgDynamics,
-            target: _appearance.bgDynamics,
-          ),
-          _backgroundTile(
-            title: '播放页背景',
-            key: SettingBoxKey.bgVideo,
-            target: _appearance.bgVideo,
+            title: '全局背景（所有页面共用）',
+            key: SettingBoxKey.bgGlobal,
+            target: _appearance.bgGlobal,
           ),
           const Divider(height: 1),
           ListTile(
