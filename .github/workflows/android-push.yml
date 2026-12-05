@@ -47,6 +47,9 @@ jobs:
               shell: pwsh
               run: lib/scripts/patch.ps1 android
 
+            - name: Analyze (fast syntax/type check)
+              run: flutter analyze --no-fatal-infos --no-fatal-warnings
+
             - name: Write key
               run: |
                   if [ ! -z "${{ secrets.SIGN_KEYSTORE_BASE64 }}" ]; then
