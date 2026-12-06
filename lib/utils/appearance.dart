@@ -1,5 +1,7 @@
+import 'dart:ui' show PlatformDispatcher, Brightness;
+
+import 'package:PiliPlus/models/common/theme/theme_type.dart';
 import 'package:PiliPlus/utils/storage_pref.dart';
-import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:get/get.dart';
 
 enum GlassQualityLevel {
@@ -31,8 +33,16 @@ class Appearance {
   /// Whether the absolutely-global background image should be shown right now.
   /// Pure-black theme disables it.
   bool get globalBackgroundActive {
-    if (bgGlobal.value == null || bgGlobal.value!.isEmpty) return false;
-    if (Pref.isPureBlackTheme && ThemeUtils.isDarkMode) return false;
+    final path = bgGlobal.value;
+    if (path == null || path.isEmpty) return false;
+    if (Pref.isPureBlackTheme) {
+      final type = Pref.themeType;
+      final isDark = type == ThemeType.dark ||
+          (type == ThemeType.system &&
+              PlatformDispatcher.instance.platformBrightness ==
+                  Brightness.dark);
+      if (isDark) return false;
+    }
     return true;
   }
 

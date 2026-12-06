@@ -2,13 +2,15 @@ import 'dart:io';
 import 'dart:ui' show ImageFilter;
 
 import 'package:PiliPlus/utils/appearance.dart';
-import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Paints the single global background image (base surface → image → scrim) as
 /// an **opaque** layer, so it can sit behind a page's content and also stop the
 /// previous route showing through during a transition animation.
+///
+/// Implemented with [Container] + [DecorationBox] (no [Stack] with forced
+/// expand) so it is safe to use in any constraint context.
 class GlobalPageBackground extends StatelessWidget {
   const GlobalPageBackground({
     super.key,
@@ -29,33 +31,35 @@ class GlobalPageBackground extends StatelessWidget {
           path.isEmpty) {
         return child;
       }
-      final scheme = ThemeUtils.theme.colorScheme;
+      final base =
+          Theme.maybeOf(context)?.colorScheme.surface ?? Colors.black;
       final opacity = appearance.bgOpacity.value.clamp(0.0, 1.0).toDouble();
       final scrim = appearance.bgScrim.value.clamp(0.0, 1.0).toDouble();
-      return Stack(
-        fit: StackFit.expand,
-        children: [
-          ColoredBox(color: scheme.surface),
-          Opacity(
-            opacity: opacity,
-            child: Image.file(
-              File(path),
-              fit: fit,
-              gaplessPlayback: true,
-              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-            ),
+      final file = File(path);
+      final hasImage = file.existsSync();
+      return Container(
+        decoration: BoxDecoration(
+          color: base,
+          image: hasImage
+              ? DecorationImage(
+                  image: FileImage(file),
+                  fit: fit,
+                  opacity: opacity,
+                )
+              : null,
+        ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: scrim),
           ),
-          if (scrim > 0)
-            ColoredBox(color: Colors.black.withValues(alpha: scrim)),
-          child,
-        ],
+          child: child,
+        ),
       );
     });
   }
 }
 
-/// Root-level background behind the whole Navigator. Same painting as
-/// [GlobalPageBackground], used by the app builder.
+/// Root-level background behind the whole Navigator.
 class GlobalBackground extends StatelessWidget {
   const GlobalBackground({super.key, required this.child});
 
@@ -76,16 +80,14 @@ class OverlayMask extends StatelessWidget {
       final blur = Appearance.instance.overlayBlur.value
           .clamp(0.0, 40.0)
           .toDouble();
-      Widget content = ColoredBox(
+      final scrim = Container(
         color: Colors.black.withValues(alpha: .30),
       );
-      if (blur > 0) {
-        content = BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-          child: content,
-        );
-      }
-      return SizedBox.expand(child: content);
+      if (blur <= 0) return scrim;
+      return BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+        child: scrim,
+      );
     });
   }
 }
