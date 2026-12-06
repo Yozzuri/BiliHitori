@@ -166,15 +166,6 @@ void main() async {
 
   SmartDialog.config.toast = SmartConfigToast(displayType: .onlyRefresh);
 
-  // Frosted backdrop behind dialogs / bottom sheets / menus, with an
-  // adjustable blur strength (appearance setting).
-  SmartDialog.config.custom = SmartConfigCustom(
-    maskWidget: const OverlayMask(),
-  );
-  SmartDialog.config.attach = SmartConfigAttach(
-    maskWidget: const OverlayMask(),
-  );
-
   FocusManager.instance.addEarlyKeyEventHandler(_onKeyEvent);
 
   if (PlatformUtils.isMobile) {

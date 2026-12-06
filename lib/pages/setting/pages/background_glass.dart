@@ -171,15 +171,43 @@ class _BackgroundGlassPageState extends State<BackgroundGlassPage> {
           ),
           ListTile(
             leading: const Icon(Icons.blur_on),
-            title: const Text('浮层模糊强度'),
+            title: const Text('玻璃模糊强度'),
             subtitle: Obx(
               () => Slider(
-                value: _appearance.overlayBlur.value,
-                min: 0,
-                max: 30,
-                onChanged: (value) => _appearance.overlayBlur.value = value,
+                value: _appearance.glassBlur.value,
+                min: 0.0,
+                max: 20.0,
+                onChanged: (value) => _appearance.glassBlur.value = value,
                 onChangeEnd: (value) =>
-                    GStorage.setting.put(SettingBoxKey.overlayBlur, value),
+                    GStorage.setting.put(SettingBoxKey.glassBlur, value),
+              ),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.grain),
+            title: const Text('玻璃磨砂强度'),
+            subtitle: Obx(
+              () => Slider(
+                value: _appearance.glassFrost.value,
+                min: 0.0,
+                max: 1.0,
+                onChanged: (value) => _appearance.glassFrost.value = value,
+                onChangeEnd: (value) =>
+                    GStorage.setting.put(SettingBoxKey.glassFrost, value),
+              ),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.palette_outlined),
+            title: const Text('玻璃染色强度'),
+            subtitle: Obx(
+              () => Slider(
+                value: _appearance.glassTint.value,
+                min: 0.0,
+                max: 0.6,
+                onChanged: (value) => _appearance.glassTint.value = value,
+                onChangeEnd: (value) =>
+                    GStorage.setting.put(SettingBoxKey.glassTint, value),
               ),
             ),
           ),

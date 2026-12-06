@@ -26,12 +26,13 @@ GlassQuality currentGlassQuality() =>
 /// only changes rendering precision, never the look.
 LiquidGlassSettings glassStyle(BuildContext context) {
   final scheme = Theme.of(context).colorScheme;
-  return LiquidGlassSettings.clear(context).copyWith(
-    glassColor: scheme.primary.withValues(alpha: .30),
-    // More frost/blur so text and icons on tabs stay legible over busy
-    // backdrops, and the accent tint is clearly visible.
-    blur: 12,
-    frost: 0.38,
+  final appearance = Appearance.instance;
+  return LiquidGlassSettings.ios27Clear.copyWith(
+    glassColor: scheme.primary.withValues(
+      alpha: appearance.glassTint.value.clamp(0.0, 1.0).toDouble(),
+    ),
+    blur: appearance.glassBlur.value.clamp(0.0, 40.0).toDouble(),
+    frost: appearance.glassFrost.value.clamp(0.0, 1.0).toDouble(),
   );
 }
 

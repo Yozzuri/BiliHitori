@@ -25,6 +25,9 @@ class Appearance {
 
   final RxBool liquidGlass = Pref.enableLiquidGlass.obs;
   final RxInt glassQuality = Pref.glassQuality.obs;
+  final RxDouble glassBlur = Pref.glassBlur.obs;
+  final RxDouble glassFrost = Pref.glassFrost.obs;
+  final RxDouble glassTint = Pref.glassTint.obs;
   final RxnString bgGlobal = RxnString(Pref.bgGlobal);
   final RxDouble bgOpacity = Pref.bgOpacity.obs;
   final RxDouble bgScrim = Pref.bgScrim.obs;
@@ -55,6 +58,9 @@ class Appearance {
   void reload() {
     liquidGlass.value = Pref.enableLiquidGlass;
     glassQuality.value = Pref.glassQuality;
+    glassBlur.value = Pref.glassBlur;
+    glassFrost.value = Pref.glassFrost;
+    glassTint.value = Pref.glassTint;
     bgGlobal.value = Pref.bgGlobal;
     bgOpacity.value = Pref.bgOpacity;
     bgScrim.value = Pref.bgScrim;
