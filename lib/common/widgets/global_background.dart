@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:ui' show ImageFilter;
 
 import 'package:PiliPlus/utils/appearance.dart';
+import 'package:PiliPlus/utils/theme_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,8 +32,7 @@ class GlobalPageBackground extends StatelessWidget {
           path.isEmpty) {
         return child;
       }
-      final base =
-          Theme.maybeOf(context)?.colorScheme.surface ?? Colors.black;
+      final base = ThemeUtils.theme.colorScheme.surface;
       final opacity = appearance.bgOpacity.value.clamp(0.0, 1.0).toDouble();
       final scrim = appearance.bgScrim.value.clamp(0.0, 1.0).toDouble();
       final file = File(path);
