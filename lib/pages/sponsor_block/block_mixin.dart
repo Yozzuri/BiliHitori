@@ -23,7 +23,9 @@ mixin BlockConfigMixin {
   late final pgcSkipType = Pref.pgcSkipType;
   late final enablePgcSkip = pgcSkipType != SkipType.disable;
   late final enableSponsorBlock = Pref.enableSponsorBlock;
-  late final enableBlock = enableSponsorBlock || enablePgcSkip;
+  late final enableDanmakuSkip = Pref.enableDanmakuSkip;
+  late final enableBlock =
+      enableSponsorBlock || enablePgcSkip || enableDanmakuSkip;
   late final blockColor = Pref.blockColor;
   late final blockLimit = Pref.blockLimit * 1000;
   late final blockSettings = Pref.blockSettings;

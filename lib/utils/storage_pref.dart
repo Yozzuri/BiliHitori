@@ -838,6 +838,9 @@ abstract final class Pref {
   static bool get enableSponsorBlock =>
       _setting.get(SettingBoxKey.enableSponsorBlock, defaultValue: false);
 
+  static bool get enableDanmakuSkip =>
+      _setting.get(SettingBoxKey.enableDanmakuSkip, defaultValue: false);
+
   static bool get enableHA =>
       _setting.get(SettingBoxKey.enableHA, defaultValue: true);
 

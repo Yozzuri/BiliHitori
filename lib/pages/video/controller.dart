@@ -10,6 +10,8 @@ import 'package:PiliPlus/common/widgets/progress_bar/segment_progress_bar.dart';
 import 'package:PiliPlus/common/widgets/scaffold/mini_scaffold.dart';
 import 'package:PiliPlus/grpc/bilibili/app/listener/v1.pbenum.dart'
     show PlaylistSource;
+import 'package:PiliPlus/grpc/bilibili/community/service/dm/v1.pb.dart'
+    show DanmakuElem;
 import 'package:PiliPlus/grpc/dm.dart';
 import 'package:PiliPlus/http/browser_ua.dart';
 import 'package:PiliPlus/http/fav.dart';
@@ -22,6 +24,7 @@ import 'package:PiliPlus/models/common/sponsor_block/action_type.dart';
 import 'package:PiliPlus/models/common/sponsor_block/post_segment_model.dart';
 import 'package:PiliPlus/models/common/sponsor_block/segment_model.dart';
 import 'package:PiliPlus/models/common/sponsor_block/segment_type.dart';
+import 'package:PiliPlus/models_new/sponsor_block/segment_item.dart';
 import 'package:PiliPlus/models/common/video/base_quality.dart';
 import 'package:PiliPlus/models/common/video/source_type.dart';
 import 'package:PiliPlus/models/common/video/video_decode_type.dart';
@@ -54,6 +57,8 @@ import 'package:PiliPlus/plugin/pl_player/models/play_status.dart';
 import 'package:PiliPlus/services/download/download_service.dart';
 import 'package:PiliPlus/utils/accounts.dart';
 import 'package:PiliPlus/utils/connectivity_utils.dart';
+import 'package:PiliPlus/utils/danmaku_skip_parser.dart';
+import 'package:PiliPlus/utils/danmaku_utils.dart';
 import 'package:PiliPlus/utils/extension/nested_scroll_ext.dart';
 import 'package:PiliPlus/utils/extension/num_ext.dart';
 import 'package:PiliPlus/utils/page_utils.dart';
@@ -570,6 +575,48 @@ class VideoDetailController extends GetxController
   late final RxString videoLabel = ''.obs;
   @override
   int? get timeLength => data.timeLength;
+
+  bool _danmakuSkipLoaded = false;
+
+  /// Experimental: parse skip cues from the video's danmaku and reuse the
+  /// existing sponsor-block segment/skip pipeline (no server needed).
+  Future<void> _queryDanmakuSkip(int durationMs) async {
+    if (_danmakuSkipLoaded || durationMs <= 0) return;
+    _danmakuSkipLoaded = true;
+    try {
+      final rawCount = (durationMs / DmUtils.segLength).ceil();
+      final count = rawCount > 30 ? 30 : rawCount;
+      final elems = <DanmakuElem>[];
+      for (var i = 0; i < count; i++) {
+        final res = await DmGrpc.dmSegMobile(
+          cid: cid.value,
+          segmentIndex: i + 1,
+        );
+        if (res case Success(:final response)) {
+          elems.addAll(response.elems);
+        }
+      }
+      if (elems.isEmpty || isClosed) return;
+      final parsed = DanmakuSkipParser.parse(elems, durationMs);
+      if (parsed.isEmpty || isClosed) return;
+      handleSBData(
+        parsed
+            .map(
+              (s) => SegmentItemModel(
+                category: SegmentType.sponsor.name,
+                actionType: ActionType.skip.name,
+                segment: [s.$1, s.$2],
+                uuid: 'dm_${s.$1}_${s.$2}',
+                videoDuration: durationMs,
+              ),
+            )
+            .toList(),
+      );
+    } catch (e) {
+      if (kDebugMode) debugPrint('danmaku skip error: $e');
+    }
+  }
+
   @override
   BlockConfigMixin get blockConfig => plPlayerController;
   @override
@@ -904,6 +951,10 @@ class VideoDetailController extends GetxController
       currLang.value = data.curLanguage;
 
       volume = data.volume;
+
+      if (Pref.enableDanmakuSkip && isUgc && !fromReset) {
+        _queryDanmakuSkip(data.timeLength ?? 0);
+      }
 
       if (!fromReset) {
         final progress = args.remove('progress');

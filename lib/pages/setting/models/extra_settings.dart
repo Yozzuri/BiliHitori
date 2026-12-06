@@ -73,6 +73,13 @@ List<SettingsModel> get extraSettings => [
       onTap: (context) => Get.toNamed('/sponsorBlock'),
     ),
   ),
+  const SwitchModel(
+    title: '实验性弹幕空降',
+    subtitle: '本地解析弹幕里的“空降/跳到 6:12”等时间词，复用空降助手的标记与跳过（无需服务器）',
+    leading: Icon(Icons.chat_bubble_outline),
+    setKey: SettingBoxKey.enableDanmakuSkip,
+    defaultVal: false,
+  ),
   PopupModel<SkipType>(
     title: '番剧片头/片尾跳过类型',
     leading: const Icon(MdiIcons.debugStepOver),
