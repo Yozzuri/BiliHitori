@@ -96,6 +96,27 @@ Future<void> _initAppPath() async {
 
 void main() async {
   ScaledWidgetsFlutterBinding.ensureInitialized();
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    debugPrint(
+      'FLUTTER_ERROR: ${details.exceptionAsString()}\n${details.stack}',
+    );
+  };
+  ErrorWidget.builder = (details) {
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Material(
+        color: Colors.white,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(10),
+          child: Text(
+            '${details.exceptionAsString()}\n\n${details.stack}',
+            style: const TextStyle(color: Colors.red, fontSize: 10),
+          ),
+        ),
+      ),
+    );
+  };
   try {
     await LiquidGlassWidgets.initialize(enablePerformanceMonitor: false);
   } catch (_) {}
